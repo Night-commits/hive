@@ -7,7 +7,7 @@ RUN \
   apt-get -y update                                             && \
   apt-get install -y curl git make g++ gcc file binutils        && \
   curl -sSf https://static.rust-lang.org/rustup.sh -o rustup.sh && \
-  sh rustup.sh -s -- --disable-sudo && \
+  sh rustup.sh -s -- --disable-sudo                             && \
 	\
   git clone --depth 1 https://github.com/ethcore/parity && \
 	cd parity && cargo build --release                    && \
@@ -27,7 +27,7 @@ RUN \
   apt-get -y update && apt-get install -y ethminer
 
 # Make sure bash and jq is available for easier wrapper implementation
-RUN apt-get install -y bash jq
+RUN apt-get install -y bash jq bc
 
 # Inject the startup script and associated resources
 ADD parity.sh /parity.sh
