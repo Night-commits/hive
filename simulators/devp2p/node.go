@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU Lesser General Public License
 // along with the go-ethereum library. If not, see <http://www.gnu.org/licenses/>.
 
-package main
+package devp2p
 
 import (
 	"crypto/ecdsa"
@@ -38,7 +38,8 @@ type node struct {
 
 type encPubkey [64]byte
 
-func encodePubkey(key *ecdsa.PublicKey) encPubkey {
+//EncodePubkey convert to bytes
+func EncodePubkey(key *ecdsa.PublicKey) encPubkey {
 	var e encPubkey
 	math.ReadBits(key.X, e[:len(e)/2])
 	math.ReadBits(key.Y, e[len(e)/2:])
